@@ -1,10 +1,13 @@
-export function makeHandshake(infoHash: Buffer, peerId: Buffer): Buffer {
-  const protocol = Buffer.from("BitTorrrent protocol");
-  return Buffer.concat([
-    Buffer.from([protocol.length]),
-    protocol,
-    Buffer.alloc(8),
-    infoHash,
-    peerId,
-  ]);
+export function makeHandshake(infoHash: Buffer, peerId: Buffer) {
+  const protocol = "BitTorrent protocol";
+
+  const buffer = Buffer.alloc(49 + protocol.length);
+
+  buffer.writeUInt8(protocol.length, 0);
+  buffer.write(protocol, 1);
+
+  infoHash.copy(buffer, 28);
+  peerId.copy(buffer, 48);
+
+  return buffer;
 }

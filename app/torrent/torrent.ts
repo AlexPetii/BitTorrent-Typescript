@@ -1,9 +1,10 @@
 import { calculateInfoHash } from "./infoHash";
-import type { TorrentFile } from "./types";
+import type { TorrentFile, TorrentInfo } from "./types";
 
 export class Torrent {
   infoHash: Buffer;
   announce: string;
+  info: TorrentInfo;
   length: number;
   pieceLength: number;
   pieces: { index: number; hash: Buffer; done: boolean }[];
@@ -11,6 +12,7 @@ export class Torrent {
   constructor(file: TorrentFile) {
     this.infoHash = calculateInfoHash(file.info);
     this.announce = file.announce;
+    this.info = file.info;
     this.length = file.info.length;
     this.pieceLength = file.info["piece length"];
 

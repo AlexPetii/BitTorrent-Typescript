@@ -46,10 +46,16 @@ function main() {
   }
   if (command === "download") {
     const input = args[3];
-    const torrentFile = parseTorrentFile(input);
-    const torrent = new Torrent(torrentFile);
+    const torrentFile = args[4];
 
-    const downloader = new DownloadManager(torrent);
+    console.log("Starting download...");
+    console.log("Torrent:", torrentFile);
+    console.log("Output:", input);
+
+    const parsed = parseTorrentFile(torrentFile);
+    const torrent = new Torrent(parsed);
+    const downloader = new DownloadManager(torrent, input);
+
     downloader.start();
   }
 }
